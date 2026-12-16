@@ -1,0 +1,24 @@
+# Python environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Datasets and training experiments
+datasets/
+experiments/
+*.npz
+*.npy
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+
+# Temporary files
+.DS_Store
+Thumbs.db
