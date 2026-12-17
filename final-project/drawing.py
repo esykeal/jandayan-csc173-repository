@@ -10,21 +10,23 @@ class DrawingCanvas:
         self.smoothed_position = None
 
     def update(self, position, mode):
-        if mode == "DRAW" and position is not None:
+        if mode in ("DRAW", "ERASE") and position is not None:
+            color = 0 if mode == "ERASE" else 255
+            thickness = 28 if mode == "ERASE" else self.thickness
 
             if self.previous_point is not None:
                 cv2.line(
                     self.canvas,
                     self.previous_point,
                     position,
-                    255,
-                    self.thickness,
+                    color,
+                    thickness,
                     cv2.LINE_AA
                 )
             else:
                 cv2.circle(
                     self.canvas, position,
-                    self.thickness // 2, 255, -1
+                    thickness // 2, color, -1
                 )
 
             self.previous_point = position

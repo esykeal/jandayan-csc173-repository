@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Air Pictionary</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="module" src="/web/game.js"></script>
+</head>
+<body>
+  <main>
+    <section id="home" class="screen title-screen" aria-label="Air Pictionary">
+      <img class="plane" src="/art/Air%20Pictionary.gif" width="1656" height="188" alt="">
+      <h1><img src="/art/Air%20Pictionary%20text.png" alt="Air Pictionary"></h1>
+      <div class="home-actions">
+        <button data-action="play">Play</button>
+        <button data-action="playground">Playground</button>
+        <button data-action="settings">Settings</button>
+      </div>
+    </section>
+
+    <section id="settings" class="screen centered" hidden>
+      <h2>Settings</h2>
+      <button data-action="camera" id="camera-button">Enable camera</button>
+      <label>Hold to select
+        <select id="hold-time">
+          <option value="750">0.75 sec</option>
+          <option value="1000" selected>1 sec</option>
+          <option value="1500">1.5 sec</option>
+        </select>
+      </label>
+      <button data-action="hold">Change hold time</button>
+      <button data-action="recording-setup">Record trials</button>
+      <button data-action="home">Back</button>
+    </section>
+
+    <section id="recording-setup" class="screen yellow centered" hidden aria-labelledby="recording-title">
+      <h2 id="recording-title">Record trials</h2>
+      <div class="recording-fields">
+        <label>Prompt
+          <select id="recording-prompt" disabled><option value="">Loading prompts…</option></select>
+        </label>
+        <label>Participant code (optional)
+          <input id="recording-participant" maxlength="24" autocomplete="off" placeholder="P01">
+        </label>
+      </div>
+      <p class="recording-copy">Draw for up to 60 seconds. Guesses are logged in the background.</p>
+      <button id="recording-start" data-action="start-trial" disabled>Start trial</button>
+      <p id="recording-result" class="recording-copy" role="status"></p>
+      <button id="recording-export" data-action="download-trials" disabled>Download CSV</button>
+      <button data-action="settings">Back to settings</button>
+    </section>
+
+    <section id="prompt" class="screen yellow centered" hidden>
+      <div class="prompt-layout">
+        <img class="gesture-art" src="/art/finger%20painting%20v1.png" alt="">
+        <div class="prompt-copy">
+          <p class="round-label" id="prompt-round"></p>
+          <p>Draw</p>
+          <h2 id="word"></h2>
+          <p id="round-duration">in 60 seconds</p>
+          <button data-action="start" id="start-button" disabled>Start</button>
+        </div>
+      </div>
+      <button class="prompt-back" data-action="home">Back</button>
+    </section>
+
+    <section id="game" class="screen yellow game-screen" hidden>
+      <header class="game-header">
+        <div data-view="game">
+          <p class="round-label" id="game-round"></p>
+          <p id="game-word"></p>
+        </div>
+        <button data-action="home" data-view="playground" class="playground-back" hidden>Back</button>
+        <h2 data-view="playground" class="playground-title" hidden>Playground</h2>
+        <p id="timer" data-view="game" aria-label="Seconds remaining">60s</p>
+        <div data-view="recording-run" hidden>
+          <p class="round-label" id="recording-timer" aria-label="Seconds remaining">60s</p>
+          <p id="recording-word"></p>
+        </div>
+        <button class="recording-finish" data-action="finish-trial" data-view="recording-run" hidden>Finish trial</button>
+        <button data-action="clear" id="clear-button" aria-keyshortcuts="C">Clear (C)</button>
+      </header>
+      <div class="game-workspace">
+        <div class="drawing-tools" role="group" aria-label="Drawing tools">
+          <button data-action="tool" data-tool="DRAW" aria-pressed="true">
+            <img src="/art/draw%20button%20icon.png" alt="">
+            Draw
+          </button>
+          <button data-action="tool" data-tool="ERASE" aria-pressed="false">
+            <img src="/art/eraser%20button%20icon.png" alt="">
+            Erase
+          </button>
+        </div>
+        <div class="drawing-area">
+          <video id="camera" autoplay playsinline muted hidden></video>
+          <canvas id="drawing" width="960" height="540" aria-label="Drawing area"></canvas>
+          <figure id="sketch-preview" hidden>
+            <figcaption>CNN input</figcaption>
+            <img id="preview-image" alt="28 by 28 pixel sketch">
+            <p id="preview-empty" hidden>Draw a sketch first.</p>
+          </figure>
+          <aside id="round-panel" class="round-panel" hidden>
+            <h2 id="round-message"></h2>
+            <p id="round-summary" hidden></p>
+            <button data-action="resume" id="resume">Resume</button>
+            <button data-action="next" id="next-round">Next round</button>
+            <button data-action="play" id="again">Play again</button>
+            <button data-action="home">Main menu</button>
+          </aside>
+        </div>
+      </div>
+      <footer class="game-footer" data-view="game">
+        <p id="guesses" aria-live="polite">AI is waiting for a sketch.</p>
+        <p id="score">Score 0</p>
+      </footer>
+    </section>
+  </main>
+  <p id="camera-status" role="status"></p>
+  <div id="hand-cursor" aria-hidden="true" hidden></div>
+</body>
+</html>

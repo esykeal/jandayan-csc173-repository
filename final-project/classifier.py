@@ -3,7 +3,8 @@
 import torch
 import torch.nn as nn
 import numpy as np
-from pathlib import Path
+
+from paths import MODELS
 
 
 # Define CNN architecture
@@ -49,11 +50,7 @@ class SketchClassifier:
         self.device = torch.device("cpu")
         self.model = AirPictionaryCNN().to(self.device)
 
-        model_path = (
-            Path(__file__).resolve().parent
-            / "models"
-            / "best_model.pth"
-        )
+        model_path = MODELS / "best_model.pth"
 
         # Load trained weights
         self.model.load_state_dict(

@@ -86,3 +86,20 @@ The metrics were obtained by evaluating the saved best-performing checkpoint. Pr
 - [ ] Conduct further model optimization if necessary.
 - [ ] Record a 5-minute demonstration video.
 - [ ] Write the complete README.md with results.
+## Local browser version
+
+- The browser game runs at /play. It uses the separate artwork files and built-in HTML controls.
+- It uses the existing MediaPipe model, drawing logic, and CNN checkpoint. The OpenCV demo remains available through `python main.py`.
+
+## Browser gameplay updates
+
+- The root URL opens the homepage, and /health is the server status page.
+- Browser rounds last 60 seconds. Clear erases drawing and guesses and resets the matching streak while the round timer continues.
+- The browser sends a new camera frame when ready and keeps one frame in flight. Tracking still uses 640 × 360.
+
+- The browser game has keyboard shortcuts for clear, round start, CNN preview, fullscreen, pause, and quit. Show camera switches between a mirrored webcam background and the canvas alone during a round.
+
+- Browser matches now contain three distinct prompts. One correct top guess at 75% confidence ends the round and awards 100 points. Timeouts also finish a round. After round three, the game shows the final score and offers a new match.
+
+- Press B to undo one stroke. Undo updates the sketch used by the classifier while preserving the round timer and score. Clear (C) is the only visible button while drawing. Use Esc for pause and V to switch the webcam background.
+- The browser prepares the newest camera frame while the server tracks the previous frame, keeping one tracking request in flight.
