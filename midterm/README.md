@@ -26,3 +26,7 @@ The checkpoint selected during validation achieved **43.83% accuracy**, **50.27%
 3. Run **Experiment 11** with the saved checkpoint to render the offline demo. **Experiment 10** is only needed to reproduce training. It writes a checkpoint to the configured model path, so use a separate working copy of the checkpoint if you want to preserve the saved version.
 
 No training is required to view the [saved video and slides](presentation/presentation-link.md).
+
+## AI Use Declaration
+
+I used ChatGPT to help write and revise the boxing midterm project code, including the Colab notebook. I also used it to help draft and organize the project documentation, revise the wording of my individual reflection, and maintain records of the experiments and results. The experiences and lessons described in my reflection are my own. The scores reported here come from the saved model evaluation and recorded demo outputs.
