@@ -1,13 +1,9 @@
-# Air Pictionary CNN Classifier
-
 import torch
 import torch.nn as nn
 import numpy as np
 
 from paths import MODELS
 
-
-# Define CNN architecture
 class AirPictionaryCNN(nn.Module):
 
     def __init__(self):
@@ -32,8 +28,6 @@ class AirPictionaryCNN(nn.Module):
     def forward(self, x):
         return self.model(x)
 
-
-# Class labels in original training order
 CATEGORIES = [
     "stairs", "ice cream", "chair", "fan",
     "mountain", "envelope", "mug", "bucket",
@@ -42,8 +36,6 @@ CATEGORIES = [
     "flower", "spider", "watermelon", "whale"
 ]
 
-
-# Sketch classifier
 class SketchClassifier:
 
     def __init__(self):
@@ -52,7 +44,6 @@ class SketchClassifier:
 
         model_path = MODELS / "best_model.pth"
 
-        # Load trained weights
         self.model.load_state_dict(
             torch.load(
                 model_path,
@@ -61,25 +52,22 @@ class SketchClassifier:
             )
         )
 
-        # Enable evaluation mode
         self.model.eval()
 
         print("CNN model loaded successfully!")
 
     def predict(self, sketch, top_k=3):
 
-        # Handle empty canvas
+
         if sketch is None:
             return []
 
-        # Convert NumPy image into PyTorch tensor
         tensor = torch.from_numpy(
             sketch.astype(np.float32)
         ).unsqueeze(0).unsqueeze(0)
 
         tensor = tensor.to(self.device)
 
-        # Perform inference
         with torch.inference_mode():
 
             logits = self.model(tensor)
@@ -90,7 +78,6 @@ class SketchClassifier:
                 probabilities, top_k, dim=1
             )
 
-        # Convert predictions into category names
         predictions = []
 
         for score, index in zip(scores[0], indices[0]):

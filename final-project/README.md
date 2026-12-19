@@ -1,14 +1,14 @@
 # Air Pictionary
 
 **A Touchless Drawing and AI Guessing Game Using Computer Vision**  
-**CSC173 Deep Computer Vision Final Project**  
+**CSC173 Intelligent Systems Final Project**  
 Mindanao State University–Iligan Institute of Technology  
 **Student** — Vincee Ezekiel M. Jandayan, 2023-0284  
 **Project date** — December 2026
 
 ## Abstract
 
-Air Pictionary is a browser-based guessing game in which a player draws in the air using a standard laptop webcam. MediaPipe tracks one hand, and fingertip movement becomes strokes on a digital canvas. A lightweight PyTorch convolutional neural network (CNN) classifies a grayscale version of the evolving sketch and returns its three highest-ranked guesses. The model was developed using 40,000 Google Quick, Draw! images across 20 categories. The best configuration reached 89.18% validation accuracy and 89.02% top-1 accuracy on the 6,000 held-out digital sketches. To examine recognition during air drawing, the application also records predictions every two seconds and at the end of each trial. In a live pilot with 15 trials across 13 prompts, the final top guess was correct in 12 trials (80.0%), and the target appeared in the final top three in 13 trials (86.7%). Among the 12 trials with a correct top guess, the median time to the first correct guess was 6.01 seconds after starting. These results describe this pilot and demonstrate how the app can measure when a guess becomes correct as the drawing develops.
+Sketches created using webcam hand tracking may have gaps and irregularities which negatively affect classification of the sketch by methods trained on complete digital sketches. Air Pictionary was created to investigate how well and how soon such a classifier could recognize objects being drawn in the air. Using MediaPipe to track a player's fingertip to create strokes on a canvas, sketches were classified in real-time using a convolutional neural network trained on 28,000 sketches from 20 categories in the Quick, Draw! dataset. The network was evaluated on 6,000 withheld digital sketches, and in a pilot study of 15 air-drawing trials across 13 object prompts, predictions were made approximately every 2 seconds. On the withheld digital sketches, the network achieved 89.02% and 95.88% accuracy in the top 1 and 3 predictions, respectively. Of the 15 air drawings in the pilot, the correct object was in the top prediction 12 times (80.0%). Of those 12 drawings, the median time to the first correct prediction was 6.01 seconds. With more participants and varying lighting conditions, predictions made during sketch creation could be used to assess various aspects of a recognition system.
 
 ## Table of Contents
 
@@ -16,10 +16,15 @@ Air Pictionary is a browser-based guessing game in which a player draws in the a
 - [Related Work](#related-work)
 - [Methodology](#methodology)
 - [Experiments & Results](#experiments--results)
+- [Demonstration](#demonstration)
 - [Discussion](#discussion)
 - [Ethical Considerations](#ethical-considerations)
 - [Conclusion](#conclusion)
 - [Installation](#installation)
+- [How to Play](#how-to-play)
+- [Record Air-Drawing Trials](#record-air-drawing-trials)
+- [Code Layout](#code-layout)
+- [AI Use Declaration](#ai-use-declaration)
 - [References](#references)
 
 ## Introduction
@@ -36,15 +41,17 @@ This project investigates whether a classifier developed on conventional digital
 
 ## Related Work
 
-Zhang et al. (2020) showed how MediaPipe can estimate hand landmarks from a single RGB camera. Nayak et al. (2020) implemented _PICASSO_, a webcam guessing game that tracks a blue pointer and uses a CNN to classify the developing drawing. Air Pictionary follows that interaction pattern with bare-hand landmark tracking and a browser interface.
+Zhang et al. (2020) introduced MediaPipe Hands, a pipeline for estimating hand landmarks from a single RGB camera. Nayak et al. (2020) used webcam input for *PICASSO*, a guessing game that tracks a colored pointer and uses a CNN to classify the sketch. Air Pictionary uses bare-hand landmarks in a browser-based game so the player can draw with an index finger.
 
-Li et al. (2021) evaluated _Sketch-R2CNN_ on partial digital sketches using the first 25%, 50%, or 75% of the strokes. Singh et al. (2026) evaluated _Inklude_ on real MediaPipe air drawings, retaining completed trajectories for their evaluation. Together, these works motivate a question about **recognition as bare-hand webcam sketches develop**. Air Pictionary investigates how early and how accurately a Quick, Draw!-trained CNN recognizes those sketches by saving timestamped predictions throughout each trial.
+Li et al. (2021) tested Sketch-R2CNN using the first 25%, 50%, and 75% of the strokes in digital sketches. Their experiment shows how recognition can be evaluated at different stages of a drawing. Singh et al. (2026) used MediaPipe to capture air-drawn trajectories in *Inklude*, which recognizes the sketch category before generating a stylized image.
+
+These studies motivate the evaluation in this project. Air Pictionary records predictions as bare-hand webcam drawings develop, then measures final accuracy and the time to the first correct top guess. The evaluation uses a classifier trained on digital sketches, which lets the pilot examine how it performs on drawings made through a different input method.
 
 ## Methodology
 
 ### Dataset
 
-The project sampled 2,000 sketches from each of 20 classes in Google Creative Lab's Quick, Draw! dataset. The resulting 40,000 grayscale 28 × 28 images were checked for duplicates, normalized to `[0, 1]`, and split with stratification by class.
+The project sampled 2,000 sketches from each of 20 classes in the Quick, Draw! dataset (Google Creative Lab, n.d.). The resulting 40,000 grayscale 28 × 28 images were checked for duplicates, normalized to `[0, 1]`, and split with stratification by class.
 
 | Split         |     Images | Images per class |
 | ------------- | ---------: | ---------------: |
@@ -55,7 +62,7 @@ The project sampled 2,000 sketches from each of 20 classes in Google Creative La
 
 The categories are stairs, ice cream, chair, fan, mountain, envelope, mug, bucket, cat, fish, ladder, clock, rainbow, door, bird, mushroom, flower, spider, watermelon, and whale.
 
-![Samples from the selected Quick, Draw! classes](images/dataset_sample.png)
+![Samples from the selected Quick, Draw! classes](airpictionary/images/dataset_sample.png)
 
 ### Architecture
 
@@ -71,11 +78,11 @@ For inference, OpenCV crops the ink to its bounding box, centers it in a padded 
 | Classifier               | Flatten 3,136 features, dense layer with 128 units, ReLU, dropout, and a 20-class output layer |
 | **Trainable parameters** | **422,932**                                                                                    |
 
-The implementation is in [the CNN classifier](classifier.py) and [sketch preprocessing](preprocessing.py).
+The implementation is in [the CNN classifier](airpictionary/guessing/classifier.py) and [sketch preprocessing](airpictionary/guessing/preprocessing.py).
 
 ### Training Configuration
 
-The [training progress report](progress.md) logs 17 runs across 15 configurations. Trial 12 produced the highest recorded validation accuracy.
+The [training progress report](progress.md) records 17 runs across 15 configurations. Trial 12 produced the highest recorded validation accuracy. The progress report describes the training stage, and this README includes the later held-out evaluation and air-drawing pilot.
 
 | Setting               | Trial 12 |
 | --------------------- | -------: |
@@ -99,15 +106,17 @@ The [training progress report](progress.md) logs 17 runs across 15 configuration
 | Macro recall    |   96.79% |     89.18% |        89.02% |
 | Macro F1        |   96.80% |     89.24% |        89.03% |
 
-The initial baseline reached 88.83% validation accuracy. The tuned model reached 89.18%, an increase of 0.35 percentage points. The progress report shows a widening train–validation gap and notes that validation loss generally increased after epoch 6. The held-out evaluation reconstructed the notebook's two stratified splits with seed `42` and used the saved model without retraining. The run reproduced the notebook's validation metrics before evaluating the test split. The model ranked the correct class first on 5,341 of 6,000 test sketches and in the top three on 5,753. End-to-end latency remains unmeasured.
+The initial baseline reached 88.83% validation accuracy. Trial 12 reached 89.18%, a gain of 0.35 percentage points. Validation loss generally rose after epoch 6 while training loss continued to fall, suggesting overfitting. The checkpoint was selected using validation accuracy.
 
-![Recorded training and validation accuracy curves](images/accuracy_curve.png)
+The held-out evaluation reconstructed the notebook's two stratified splits with seed `42` and evaluated the saved checkpoint without retraining. The run reproduced the recorded validation metrics, then evaluated the 6,000 held-out sketches. The correct category ranked first for 5,341 sketches and appeared in the top three for 5,753.
 
-![Recorded training and validation loss curves](images/loss_curve.png)
+![Recorded training and validation accuracy curves](airpictionary/images/accuracy_curve.png)
+
+![Recorded training and validation loss curves](airpictionary/images/loss_curve.png)
 
 ### Live Air-Drawing Pilot
 
-The December 17, 2026 export contains 15 distinct trials, 13 prompts, and 144 logged samples. The earlier seven-trial export is included in these totals. In **Record trials**, the player chooses a target prompt and can draw for up to 60 seconds. The app records the top three guesses about every two seconds and at the end. Guesses stay hidden during the trial, and the player can continue drawing after a correct guess. All 15 recorded trials were ended manually.
+The final December 17, 2026 export contains 15 distinct trials across 13 prompts and 144 logged samples. These totals already include the earlier seven-trial export. In **Record trials**, the player chooses a target and can draw for up to 60 seconds. The app records the top three guesses about every two seconds and at the end, with guesses hidden during the trial. The player can continue drawing after a correct guess. All 15 trials ended manually.
 
 | Pilot measure                                                          |        Result |
 | ---------------------------------------------------------------------- | ------------: |
@@ -125,9 +134,15 @@ The December 17, 2026 export contains 15 distinct trials, 13 prompts, and 144 lo
 | 8 s                  |                   14 |                 8 |                  11 |
 | 10 s                 |                   13 |                 8 |                  10 |
 
-Times are measured from **Start trial**. Checkpoint counts describe the prediction at that checkpoint. The first-correct time describes the earliest sampled moment when the target ranked first, regardless of its score. Later checkpoints contain fewer trials because some trials ended early. One trial had a blank final prediction and is included in the denominator for both final accuracy metrics.
+Times are measured from **Start trial**. The first-correct time is the earliest sampled moment when the target ranked first at any score. It includes the time the player spent drawing. End-to-end system latency was not measured. Some trials ended before the later checkpoints. Both final-accuracy calculations include one trial with a blank final prediction.
 
-### Demo
+## Demonstration
+
+- **Demo video** — [Watch the gameplay demo](https://drive.google.com/file/d/1bCcAzIIzdKeVfD6N84kc1pCuL1I8HMOH/view?usp=sharing)
+- **Project presentation** — [Watch the recorded presentation](https://drive.google.com/file/d/1WCFJaESJ0F9ZpPb5Jie7pqcs-ISUlSFf/view?usp=sharing)
+- **PowerPoint slides** — [View the slide deck in Canva](https://canva.link/d8149evlor7cewn)
+
+### Game modes
 
 - **Play** runs three rounds of up to 60 seconds each. A correct top guess with a score of at least 75% ends the round and awards 100 points.
 - **Playground** provides an untimed canvas with drawing, erasing, and undo.
@@ -149,19 +164,87 @@ Air Pictionary combines webcam hand tracking and a lightweight sketch classifier
 
 ## Installation
 
-Run these commands from the project folder containing `server.py`. The local setup was checked with Python 3.13.7.
+Clone or download the repository, then open its root folder in VS Code. You need Python 3.13, a webcam, and a recent version of Chrome or Edge. The local Windows setup used Python 3.13.7. The model files are included in `final-project/airpictionary/models/`.
+
+From the repository root, run these commands in **Git Bash**:
 
 ```bash
+cd final-project/airpictionary
+python -m venv .venv
+source .venv/Scripts/activate
 python -m pip install -r requirements.txt
 python -m uvicorn server:app
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in Chrome or Edge on the same computer and allow camera access. Keep `best_model.pth` and `hand_landmarker.task` in `models/`. For the OpenCV desktop version, run `python main.py`. See the [browser guide](WEB-README.md) for gestures, keyboard shortcuts, and CSV columns.
+In **Windows PowerShell**, you can run the virtual environment's Python directly:
+
+```powershell
+Set-Location final-project/airpictionary
+python -m venv .venv
+& ./.venv/Scripts/python.exe -m pip install -r requirements.txt
+& ./.venv/Scripts/python.exe -m uvicorn server:app
+```
+
+Leave the terminal running and open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) on the same device. Allow camera access in the browser. If the camera is busy, close any other app using it and try again. On a later visit, start Uvicorn from the same folder using the existing virtual environment. Press **Ctrl+C** in the terminal to stop the server.
+
+### Desktop version
+
+From `final-project/airpictionary/`, run `python main.py` with the virtual environment active in Git Bash, or `& ./.venv/Scripts/python.exe main.py` in PowerShell. Close the browser app or turn off its camera before opening the desktop game.
+
+## How to Play
+
+1. Select **Play**, read the prompt, and choose **Start**. You can click a menu button or hold the index-fingertip cursor over it for one second.
+2. Raise one index finger to draw. Raise your index and middle fingers together to move the cursor without making a stroke. Use **Draw** or **Erase** to choose the active tool.
+3. Each match has three rounds of up to 60 seconds. A correct top guess with a score of at least 75% earns 100 points and ends the round. Select **Next round** to continue.
+
+Choose **Playground** for a blank canvas with no time limit, prompts, or guesses. Select **Back** or press **Esc** to return to the homepage.
+
+| Key | Action |
+| --- | --- |
+| **N** | Open the prompt or start the next round. |
+| **C** | Clear the canvas. |
+| **B** | Undo the last draw or erase stroke. |
+| **Esc** | Pause or resume a round. |
+| **V** | Show or hide the mirrored webcam background. |
+| **P** | Toggle the preview of the sketch sent to the CNN. |
+| **F** | Toggle fullscreen. |
+| **Q** | Leave the current round and turn off the webcam. |
+
+## Record Air-Drawing Trials
+
+1. Open **Settings → Record trials**, choose a prompt, and optionally enter a participant code.
+2. Choose **Start trial** and draw for up to 60 seconds. The app records guesses in the background so an early correct guess can be followed by more drawing. Select **Finish trial** when done.
+3. Select **Download CSV** from the setup screen. Finished and timed-out trials are saved in the current browser. Pressing **Q** saves an interrupted trial. Refreshing or closing the tab before the trial ends loses that active trial.
+
+The CSV contains the top three labels and scores, correctness flags, and timestamps. `checkpoint_seconds` is the scheduled checkpoint. `elapsed_seconds` is the actual time since **Start trial**. `first_correct_seconds` records when the target first ranked first, and `trial_id` identifies which rows belong to the same trial. Webcam frames and sketch images are excluded from the export.
+
+## Code Layout
+
+| Path inside `airpictionary/` | Purpose |
+| --- | --- |
+| `server.py` | Starts the FastAPI browser app. |
+| `browser/` | Browser routes, HTTP endpoints, and the state of each player’s session. |
+| `drawing/` | Hand tracking, gesture filtering, and the drawing canvas. |
+| `guessing/` | Sketch preprocessing and CNN inference. |
+| `gameplay/` | Shared rules for prompts, timers, wins, and scoring. |
+| `evaluation/` | Trial logging and time to the first correct guess. |
+| `paths.py` | Shared paths to the app files and saved models. |
+| `desktop/` | OpenCV desktop app and interface. Run it through `main.py`. |
+| `web/` | Browser pages, styles, camera capture, drawing interface, and CSV download. |
+| `test_game.py` | Checks the game rules using simulated guesses. |
+
+## AI Use Declaration
+
+I used ChatGPT to help write and revise the Air Pictionary application code, including the website. I also used it to help draft and organize the project documentation and maintain records of the experiments and results. The scores reported here come from the saved model evaluation and the recorded air-drawing trials.
 
 ## References
 
-1. Google Creative Lab. (n.d.). _The Quick, Draw! dataset_. [Dataset repository](https://github.com/googlecreativelab/quickdraw-dataset).
-2. Zhang, F., Bazarevsky, V., Vakunov, A., Tkachenka, A., Sung, G., Chang, C.-L., & Grundmann, M. (2020). _MediaPipe Hands: On-device real-time hand tracking_. arXiv. [https://doi.org/10.48550/arXiv.2006.10214](https://doi.org/10.48550/arXiv.2006.10214).
-3. Nayak, R. V., Upadhya, M. R., Kruthika, K. R., & Jagadish, H. (2020). PICASSO — A smart AI guessing game. _International Research Journal of Engineering and Technology, 7_(7), 5275–5279. [Paper](https://www.irjet.net/archives/V7/i7/IRJET-V7I7915.pdf).
-4. Li, L., Zou, C., Zheng, Y., Su, Q., Fu, H., & Tai, C.-L. (2021). Sketch-R2CNN: An RNN-rasterization-CNN architecture for vector sketch recognition. _IEEE Transactions on Visualization and Computer Graphics_. [https://doi.org/10.1109/TVCG.2020.2987626](https://doi.org/10.1109/TVCG.2020.2987626).
-5. Singh, S., Kankanala, S. R., Chen, W., & Masum, M. (2026). Inklude: A conditional generative model for stylized air-drawing augmentation. _Machine Learning with Applications, 26_, 101027. [https://doi.org/10.1016/j.mlwa.2026.101027](https://doi.org/10.1016/j.mlwa.2026.101027).
+Google Creative Lab. (n.d.). *The Quick, Draw! dataset* [Data set]. GitHub. https://github.com/googlecreativelab/quickdraw-dataset
+
+Li, L., Zou, C., Zheng, Y., Su, Q., Fu, H., & Tai, C.-L. (2021). Sketch-R2CNN: An RNN-rasterization-CNN architecture for vector sketch recognition. *IEEE Transactions on Visualization and Computer Graphics, 27*(9), 3745–3754. https://doi.org/10.1109/TVCG.2020.2987626
+
+Nayak, R. V., Upadhya, M. R., Kruthika, K. R., & Jagadish, H. (2020). PICASSO: A smart AI guessing game. *International Research Journal of Engineering and Technology, 7*(7), 5275–5279. https://www.irjet.net/archives/V7/i7/IRJET-V7I7915.pdf
+
+Singh, S., Kankanala, S. R., Chen, W., & Masum, M. (2026). Inklude: A conditional generative model for stylized air-drawing augmentation. *Machine Learning with Applications, 26*, Article 101027. https://doi.org/10.1016/j.mlwa.2026.101027
+
+Zhang, F., Bazarevsky, V., Vakunov, A., Tkachenka, A., Sung, G., Chang, C.-L., & Grundmann, M. (2020). *MediaPipe Hands: On-device real-time hand tracking* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2006.10214

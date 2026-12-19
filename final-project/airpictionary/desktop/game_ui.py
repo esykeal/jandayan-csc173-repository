@@ -12,7 +12,7 @@ WIDTH, HEIGHT = 1280, 720
 CANVAS_X, CANVAS_Y = 28, 124
 CANVAS_WIDTH, CANVAS_HEIGHT = 896, 504
 
-# OpenCV colors use blue, green, red order.
+
 BACKGROUND = (245, 243, 238)
 WHITE = (255, 255, 255)
 INK = (46, 36, 30)

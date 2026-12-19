@@ -1,19 +1,20 @@
 # CSC173 Deep Computer Vision Project Progress Report
+
 **Student:** Vincee Ezekiel M. Jandayan, 2023-0284  
 **Date:** December 13, 2026  
 **Repository:** https://github.com/esykeal/jandayan-csc173-repository
 
 ## 📊 Current Status
 
-| Milestone | Status | Notes |
-|---|---|---|
-| Dataset Preparation | ✅ Completed | 40,000 images downloaded and preprocessed |
-| Initial Training | ✅ Completed | Custom lightweight CNN trained from scratch |
-| Baseline Evaluation | ✅ Completed | 88.83% validation accuracy |
-| Hyperparameter Tuning | ✅ Initial tuning completed | 17 training runs, with a best validation accuracy of 89.18% |
-| Hand Tracking | ✅ Completed | MediaPipe integrated with the built-in laptop camera |
-| Air Drawing | ✅ Completed | Gesture-based drawing and webcam drawing overlay implemented |
-| CNN Integration | ⏳ Pending | Integration of the trained CNN into the application |
+| Milestone             | Status                      | Notes                                                        |
+| --------------------- | --------------------------- | ------------------------------------------------------------ |
+| Dataset Preparation   | ✅ Completed                | 40,000 images downloaded and preprocessed                    |
+| Initial Training      | ✅ Completed                | Custom lightweight CNN trained from scratch                  |
+| Baseline Evaluation   | ✅ Completed                | 88.83% validation accuracy                                   |
+| Hyperparameter Tuning | ✅ Initial tuning completed | 17 training runs, with a best validation accuracy of 89.18%  |
+| Hand Tracking         | ✅ Completed                | MediaPipe integrated with the built-in laptop camera         |
+| Air Drawing           | ✅ Completed                | Gesture-based drawing and webcam drawing overlay implemented |
+| CNN Integration       | ⏳ Pending                  | Integration of the trained CNN into the application          |
 
 ## 1. Dataset Progress
 
@@ -25,7 +26,7 @@
 
 **Sample data preview:**
 
-![Dataset Sample](images/dataset_sample.png)
+![Dataset Sample](airpictionary/images/dataset_sample.png)
 
 ## 2. Training Progress
 
@@ -33,46 +34,46 @@ A custom lightweight Convolutional Neural Network (CNN) with 422,932 trainable p
 
 **Best Model Configuration (Trial 12)**
 
-| Hyperparameter | Value |
-|---|---|
-| Optimizer | Adam |
-| Learning Rate | 0.001 |
-| Epochs | 15 |
-| Batch Size | 32 |
-| Dropout | 0.3 |
-| Best Epoch | 10 |
-| Trainable Parameters | 422,932 |
-| Training Duration | 40.85 seconds |
+| Hyperparameter       | Value         |
+| -------------------- | ------------- |
+| Optimizer            | Adam          |
+| Learning Rate        | 0.001         |
+| Epochs               | 15            |
+| Batch Size           | 32            |
+| Dropout              | 0.3           |
+| Best Epoch           | 10            |
+| Trainable Parameters | 422,932       |
+| Training Duration    | 40.85 seconds |
 
 **Training Curves (so far)**
 
-![Loss Curve](images/loss_curve.png)
+![Loss Curve](airpictionary/images/loss_curve.png)
 
-![Accuracy Curve](images/accuracy_curve.png)
+![Accuracy Curve](airpictionary/images/accuracy_curve.png)
 
 The training loss continuously decreased, while the validation loss generally increased after Epoch 6, indicating signs of overfitting. The model achieved its highest validation accuracy of 89.18% at Epoch 10.
 
 **Current Metrics:**
 
-| Metric | Train | Val |
-|---|---:|---:|
-| Loss | 0.1185 | 0.4279 |
-| Accuracy | 96.79% | 89.18% |
+| Metric    |  Train |    Val |
+| --------- | -----: | -----: |
+| Loss      | 0.1185 | 0.4279 |
+| Accuracy  | 96.79% | 89.18% |
 | Precision | 96.83% | 89.38% |
-| Recall | 96.79% | 89.18% |
-| F1-score | 96.80% | 89.24% |
+| Recall    | 96.79% | 89.18% |
+| F1-score  | 96.80% | 89.24% |
 
 The metrics were obtained by evaluating the saved best-performing checkpoint. Precision, recall, and F1-score were calculated using macro averaging. Final test set evaluation has not yet been conducted.
 
 ## 3. Challenges Encountered & Solutions
 
-| Issue | Status | Resolution |
-|---|---|---|
-| Overfitting during training | ⏳ Ongoing | Experimented with different dropout rates and saved the checkpoint with the highest validation accuracy |
-| Colab runtime disconnection | ✅ Addressed | Implemented automatic saving of model weights, training logs, configurations, and experiment results to Google Drive |
-| Difficulty detecting pointing gestures using the built-in laptop camera | ✅ Improved | Reduced MediaPipe's minimum hand detection confidence from 0.5 to 0.3 |
-| Limited camera coverage when using two hands | ✅ Addressed | Switched to single-handed drawing and movement gestures |
-| Differences between conventional digital sketches and air-drawn sketches | ⏳ Pending | Evaluate the CNN using actual air-drawn sketches and explore data augmentation |
+| Issue                                                                    | Status       | Resolution                                                                                                           |
+| ------------------------------------------------------------------------ | ------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Overfitting during training                                              | ⏳ Ongoing   | Experimented with different dropout rates and saved the checkpoint with the highest validation accuracy              |
+| Colab runtime disconnection                                              | ✅ Addressed | Implemented automatic saving of model weights, training logs, configurations, and experiment results to Google Drive |
+| Difficulty detecting pointing gestures using the built-in laptop camera  | ✅ Improved  | Reduced MediaPipe's minimum hand detection confidence from 0.5 to 0.3                                                |
+| Limited camera coverage when using two hands                             | ✅ Addressed | Switched to single-handed drawing and movement gestures                                                              |
+| Differences between conventional digital sketches and air-drawn sketches | ⏳ Pending   | Evaluate the CNN using actual air-drawn sketches and explore data augmentation                                       |
 
 ## 4. Next Steps (Before Final Submission)
 
@@ -86,10 +87,11 @@ The metrics were obtained by evaluating the saved best-performing checkpoint. Pr
 - [ ] Conduct further model optimization if necessary.
 - [ ] Record a 5-minute demonstration video.
 - [ ] Write the complete README.md with results.
+
 ## Local browser version
 
 - The browser game runs at /play. It uses the separate artwork files and built-in HTML controls.
-- It uses the existing MediaPipe model, drawing logic, and CNN checkpoint. The OpenCV demo remains available through `python main.py`.
+- It uses the existing MediaPipe model, drawing logic, and CNN checkpoint. The OpenCV demo remains available through `python main.py` from `airpictionary/`.
 
 ## Browser gameplay updates
 

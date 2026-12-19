@@ -1,5 +1,3 @@
-"""Serve the browser game and relay WebSocket messages."""
-
 import json
 import time
 
@@ -9,11 +7,11 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from classifier import CATEGORIES
-from hand_tracking import create_landmarker
+from guessing.classifier import CATEGORIES
+from drawing.hand_tracking import create_landmarker
 from paths import PROJECT_ROOT
 
-from browser_session import BrowserGame
+from browser.browser_session import BrowserGame
 
 
 router = APIRouter()

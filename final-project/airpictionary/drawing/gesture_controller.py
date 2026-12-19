@@ -1,5 +1,3 @@
-# Gesture Debouncing Controller
-
 class GestureController:
 
     def __init__(self, threshold=3):

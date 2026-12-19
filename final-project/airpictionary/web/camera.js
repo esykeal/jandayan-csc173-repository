@@ -89,7 +89,6 @@ export function createCamera(video, socket) {
     video.requestVideoFrameCallback(onVideoFrame);
   }
 
-  // Some browsers stop delivering callbacks for hidden video elements.
   setInterval(() => {
     if (!stream || performance.now() - lastVideoCallback < 150 ||
         video.currentTime === lastFallbackTime) return;

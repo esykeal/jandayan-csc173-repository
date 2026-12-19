@@ -1,6 +1,6 @@
 """Launch Air Pictionary in an OpenCV window."""
 
-from desktop_app import main
+from desktop.desktop_app import main
 
 
 if __name__ == "__main__":

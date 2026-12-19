@@ -1,5 +1,3 @@
-"""HTTP endpoints for game status and the standalone camera preview."""
-
 import time
 
 import cv2
@@ -7,14 +5,13 @@ import mediapipe as mp
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
-from classifier import CATEGORIES
-from game import GameController
-from hand_tracking import create_landmarker, get_gesture
+from guessing.classifier import CATEGORIES
+from gameplay.game import GameController
+from drawing.hand_tracking import create_landmarker, get_gesture
 
 
 router = APIRouter()
 
-# Initialize Game Controller
 game = GameController(
     categories=CATEGORIES,
     round_duration=30,
@@ -26,7 +23,6 @@ game = GameController(
 def health():
     return {"message": "Air Pictionary backend is running!"}
 
-# Retrieve Current Game State
 @router.get("/game/status")
 def game_status():
 
@@ -41,7 +37,6 @@ def game_status():
         "match_count": game.match_count
     }
 
-# Start a New Round
 @router.post("/game/start")
 def start_game():
 
@@ -52,7 +47,6 @@ def start_game():
 
     return game_status()
 
-# Generate Camera Frames with Hand Tracking
 def generate_frames():
 
     cap = cv2.VideoCapture(0)
@@ -72,7 +66,6 @@ def generate_frames():
 
                 frame = cv2.flip(frame, 1)
 
-                # Prepare image for MediaPipe
                 rgb_frame = cv2.cvtColor(
                     frame, cv2.COLOR_BGR2RGB
                 )
@@ -82,7 +75,6 @@ def generate_frames():
                     data=rgb_frame
                 )
 
-                # Detect hand landmarks
                 timestamp = time.monotonic_ns() // 1_000_000
                 result = landmarker.detect_for_video(
                     mp_image, timestamp
@@ -93,7 +85,6 @@ def generate_frames():
 
                 for hand in result.hand_landmarks:
 
-                    # Get index fingertip
                     x = int(hand[8].x * w)
                     y = int(hand[8].y * h)
 
@@ -108,7 +99,6 @@ def generate_frames():
 
                     cv2.circle(frame, (x, y), 8, color, -1)
 
-                # Display detected gesture
                 cv2.putText(
                     frame, f"Mode: {mode}",
                     (20, 40),
@@ -116,7 +106,6 @@ def generate_frames():
                     0.8, (0, 255, 0), 2
                 )
 
-                # Encode processed frame
                 success, buffer = cv2.imencode(".jpg", frame)
 
                 if not success:
@@ -132,7 +121,6 @@ def generate_frames():
     finally:
         cap.release()
 
-# Camera Streaming Endpoint
 @router.get("/video_feed")
 def video_feed():
 

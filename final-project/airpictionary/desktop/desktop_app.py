@@ -5,19 +5,19 @@ import time
 import cv2
 import mediapipe as mp
 
-from classifier import CATEGORIES, SketchClassifier
-from drawing import DrawingCanvas
-from game import GameController
-from game_ui import (
+from guessing.classifier import CATEGORIES, SketchClassifier
+from drawing.drawing import DrawingCanvas
+from gameplay.game import GameController
+from desktop.game_ui import (
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
     WINDOW_NAME,
     buttons_for,
     render,
 )
-from gesture_controller import GestureController
-from hand_tracking import create_landmarker, get_gesture
-from preprocessing import preprocess_sketch
+from drawing.gesture_controller import GestureController
+from drawing.hand_tracking import create_landmarker, get_gesture
+from guessing.preprocessing import preprocess_sketch
 
 CAMERA_WIDTH, CAMERA_HEIGHT = 640, 360
 PREDICTION_INTERVAL = 2

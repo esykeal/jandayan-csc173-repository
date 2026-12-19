@@ -19,7 +19,6 @@ export function recordedTrials() {
       if (trial && Array.isArray(trial.samples)) trials.set(trial.id, trial);
     }
   } catch {
-    // Results from this visit can still be exported.
   }
   return [...trials.values()].sort((left, right) => left.started_at.localeCompare(right.started_at));
 }

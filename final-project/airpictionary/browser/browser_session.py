@@ -1,5 +1,3 @@
-"""Run the drawing tools and game rules for a single browser session."""
-
 import base64
 import math
 import random
@@ -9,14 +7,14 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-from classifier import CATEGORIES, SketchClassifier
-from drawing import DrawingCanvas
-from game import GameController
-from gesture_controller import GestureController
-from hand_tracking import get_gesture
-from preprocessing import preprocess_sketch
+from guessing.classifier import CATEGORIES, SketchClassifier
+from drawing.drawing import DrawingCanvas
+from gameplay.game import GameController
+from drawing.gesture_controller import GestureController
+from drawing.hand_tracking import get_gesture
+from guessing.preprocessing import preprocess_sketch
 
-from trial_recording import PREDICTION_INTERVAL, RecordingTrial
+from evaluation.trial_recording import PREDICTION_INTERVAL, RecordingTrial
 
 
 WIDTH, HEIGHT = 960, 540

@@ -1,5 +1,3 @@
-# Air Pictionary Game Controller
-
 import random
 import time
 
@@ -28,7 +26,7 @@ class GameController:
         self.match_count = 0
         self.status = "READY"
 
-    # Start a new round
+
     def start_round(self):
 
         available = [
@@ -45,13 +43,13 @@ class GameController:
         self.match_count = 0
         self.status = "PLAYING"
 
-    # Update timer and evaluate new predictions
+
     def update(self, predictions=None):
 
         if self.status != "PLAYING":
             return
 
-        # Calculate remaining time
+
         elapsed = time.perf_counter() - self.start_time
 
         self.remaining_time = max(
@@ -59,24 +57,24 @@ class GameController:
             self.round_duration - elapsed
         )
 
-        # Check whether time has expired
+
         if self.remaining_time <= 0:
             self.status = "LOST"
             return
 
-        # No new prediction has been generated
+
         if predictions is None:
             return
 
-        # Empty drawing
+
         if not predictions:
             self.match_count = 0
             return
 
-        # Get the CNN's highest-ranked prediction
+
         label, confidence = predictions[0]
 
-        # Check prediction validity
+
         if (
             label == self.target
             and confidence >= self.confidence_threshold
@@ -86,11 +84,11 @@ class GameController:
         else:
             self.match_count = 0
 
-        # Check winning condition
+
         if self.match_count >= self.required_matches:
             self.score += 100
             self.status = "WON"
 
-    # Reset the prediction counter
+
     def reset_matches(self):
         self.match_count = 0
