@@ -1,10 +1,9 @@
 # Air Pictionary
 
-**A Touchless Drawing and AI Guessing Game Using Computer Vision**  
 **CSC173 Intelligent Systems Final Project**  
 Mindanao State University–Iligan Institute of Technology  
-**Student** — Vincee Ezekiel M. Jandayan, 2023-0284  
-**Project date** — December 2026
+Vincee Ezekiel M. Jandayan, 2023-0284  
+1st Semester, AY 2026-2027
 
 ## Abstract
 
@@ -41,9 +40,9 @@ This project investigates whether a classifier developed on conventional digital
 
 ## Related Work
 
-Zhang et al. (2020) introduced MediaPipe Hands, a pipeline for estimating hand landmarks from a single RGB camera. Nayak et al. (2020) used webcam input for *PICASSO*, a guessing game that tracks a colored pointer and uses a CNN to classify the sketch. Air Pictionary uses bare-hand landmarks in a browser-based game so the player can draw with an index finger.
+Zhang et al. (2020) introduced MediaPipe Hands, a pipeline for estimating hand landmarks from a single RGB camera. Nayak et al. (2020) used webcam input for _PICASSO_, a guessing game that tracks a colored pointer and uses a CNN to classify the sketch. Air Pictionary uses bare-hand landmarks in a browser-based game so the player can draw with an index finger.
 
-Li et al. (2021) tested Sketch-R2CNN using the first 25%, 50%, and 75% of the strokes in digital sketches. Their experiment shows how recognition can be evaluated at different stages of a drawing. Singh et al. (2026) used MediaPipe to capture air-drawn trajectories in *Inklude*, which recognizes the sketch category before generating a stylized image.
+Li et al. (2021) tested Sketch-R2CNN using the first 25%, 50%, and 75% of the strokes in digital sketches. Their experiment shows how recognition can be evaluated at different stages of a drawing. Singh et al. (2026) used MediaPipe to capture air-drawn trajectories in _Inklude_, which recognizes the sketch category before generating a stylized image.
 
 These studies motivate the evaluation in this project. Air Pictionary records predictions as bare-hand webcam drawings develop, then measures final accuracy and the time to the first correct top guess. The evaluation uses a classifier trained on digital sketches, which lets the pilot examine how it performs on drawings made through a different input method.
 
@@ -199,16 +198,16 @@ From `final-project/airpictionary/`, run `python main.py` with the virtual envir
 
 Choose **Playground** for a blank canvas with no time limit, prompts, or guesses. Select **Back** or press **Esc** to return to the homepage.
 
-| Key | Action |
-| --- | --- |
-| **N** | Open the prompt or start the next round. |
-| **C** | Clear the canvas. |
-| **B** | Undo the last draw or erase stroke. |
-| **Esc** | Pause or resume a round. |
-| **V** | Show or hide the mirrored webcam background. |
-| **P** | Toggle the preview of the sketch sent to the CNN. |
-| **F** | Toggle fullscreen. |
-| **Q** | Leave the current round and turn off the webcam. |
+| Key     | Action                                            |
+| ------- | ------------------------------------------------- |
+| **N**   | Open the prompt or start the next round.          |
+| **C**   | Clear the canvas.                                 |
+| **B**   | Undo the last draw or erase stroke.               |
+| **Esc** | Pause or resume a round.                          |
+| **V**   | Show or hide the mirrored webcam background.      |
+| **P**   | Toggle the preview of the sketch sent to the CNN. |
+| **F**   | Toggle fullscreen.                                |
+| **Q**   | Leave the current round and turn off the webcam.  |
 
 ## Record Air-Drawing Trials
 
@@ -220,18 +219,18 @@ The CSV contains the top three labels and scores, correctness flags, and timesta
 
 ## Code Layout
 
-| Path inside `airpictionary/` | Purpose |
-| --- | --- |
-| `server.py` | Starts the FastAPI browser app. |
-| `browser/` | Browser routes, HTTP endpoints, and the state of each player’s session. |
-| `drawing/` | Hand tracking, gesture filtering, and the drawing canvas. |
-| `guessing/` | Sketch preprocessing and CNN inference. |
-| `gameplay/` | Shared rules for prompts, timers, wins, and scoring. |
-| `evaluation/` | Trial logging and time to the first correct guess. |
-| `paths.py` | Shared paths to the app files and saved models. |
-| `desktop/` | OpenCV desktop app and interface. Run it through `main.py`. |
-| `web/` | Browser pages, styles, camera capture, drawing interface, and CSV download. |
-| `test_game.py` | Checks the game rules using simulated guesses. |
+| Path inside `airpictionary/` | Purpose                                                                     |
+| ---------------------------- | --------------------------------------------------------------------------- |
+| `server.py`                  | Starts the FastAPI browser app.                                             |
+| `browser/`                   | Browser routes, HTTP endpoints, and the state of each player’s session.     |
+| `drawing/`                   | Hand tracking, gesture filtering, and the drawing canvas.                   |
+| `guessing/`                  | Sketch preprocessing and CNN inference.                                     |
+| `gameplay/`                  | Shared rules for prompts, timers, wins, and scoring.                        |
+| `evaluation/`                | Trial logging and time to the first correct guess.                          |
+| `paths.py`                   | Shared paths to the app files and saved models.                             |
+| `desktop/`                   | OpenCV desktop app and interface. Run it through `main.py`.                 |
+| `web/`                       | Browser pages, styles, camera capture, drawing interface, and CSV download. |
+| `test_game.py`               | Checks the game rules using simulated guesses.                              |
 
 ## AI Use Declaration
 
@@ -239,12 +238,16 @@ I used ChatGPT to help write and revise the Air Pictionary application code, inc
 
 ## References
 
-Google Creative Lab. (n.d.). *The Quick, Draw! dataset* [Data set]. GitHub. https://github.com/googlecreativelab/quickdraw-dataset
+Google Creative Lab. (n.d.). _The Quick, Draw! dataset_ [Data set]. GitHub. https://github.com/googlecreativelab/quickdraw-dataset
 
-Li, L., Zou, C., Zheng, Y., Su, Q., Fu, H., & Tai, C.-L. (2021). Sketch-R2CNN: An RNN-rasterization-CNN architecture for vector sketch recognition. *IEEE Transactions on Visualization and Computer Graphics, 27*(9), 3745–3754. https://doi.org/10.1109/TVCG.2020.2987626
+Li, L., Zou, C., Zheng, Y., Su, Q., Fu, H., & Tai, C.-L. (2021). Sketch-R2CNN: An RNN-rasterization-CNN architecture for vector sketch recognition. _IEEE Transactions on Visualization and Computer Graphics, 27_(9), 3745–3754. https://doi.org/10.1109/TVCG.2020.2987626
 
-Nayak, R. V., Upadhya, M. R., Kruthika, K. R., & Jagadish, H. (2020). PICASSO: A smart AI guessing game. *International Research Journal of Engineering and Technology, 7*(7), 5275–5279. https://www.irjet.net/archives/V7/i7/IRJET-V7I7915.pdf
+Nayak, R. V., Upadhya, M. R., Kruthika, K. R., & Jagadish, H. (2020). PICASSO: A smart AI guessing game. _International Research Journal of Engineering and Technology, 7_(7), 5275–5279. https://www.irjet.net/archives/V7/i7/IRJET-V7I7915.pdf
 
-Singh, S., Kankanala, S. R., Chen, W., & Masum, M. (2026). Inklude: A conditional generative model for stylized air-drawing augmentation. *Machine Learning with Applications, 26*, Article 101027. https://doi.org/10.1016/j.mlwa.2026.101027
+Singh, S., Kankanala, S. R., Chen, W., & Masum, M. (2026). Inklude: A conditional generative model for stylized air-drawing augmentation. _Machine Learning with Applications, 26_, Article 101027. https://doi.org/10.1016/j.mlwa.2026.101027
 
-Zhang, F., Bazarevsky, V., Vakunov, A., Tkachenka, A., Sung, G., Chang, C.-L., & Grundmann, M. (2020). *MediaPipe Hands: On-device real-time hand tracking* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2006.10214
+Zhang, F., Bazarevsky, V., Vakunov, A., Tkachenka, A., Sung, G., Chang, C.-L., & Grundmann, M. (2020). _MediaPipe Hands: On-device real-time hand tracking_ [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2006.10214
+
+## Github page
+
+[GitHub Page](https://esykeal.github.io/jandayan-csc173-repository/final-project/)
